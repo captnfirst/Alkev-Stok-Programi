@@ -1,0 +1,13 @@
+RewriteEngine on
+
+RewriteCond %{HTTP_HOST} ^(www.)?alkevstok.online$ [NC]
+
+RewriteCond %{REQUEST_URI} !^/web/
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule ^(.*)$ /web/$1 [L]
+
+RewriteCond %{HTTP_HOST} ^(www.)?alkevstok.online$ [NC]
+RewriteRule ^(/)?$ web/index.php [L]
